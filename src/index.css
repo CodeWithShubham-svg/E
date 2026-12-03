@@ -1,0 +1,224 @@
+@import url("https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Sacramento&display=swap");
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+.font-signature {
+  font-family: "Sacramento", "Brush Script MT", cursive;
+}
+
+/* ================================
+   GLOBAL
+================================ */
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  min-height: 100%;
+}
+
+body {
+  font-family: "Outfit", sans-serif;
+  background: #f3f6fa;
+  color: #1f2937;
+}
+
+/* ================================
+   INPUTS
+================================ */
+
+input,
+button,
+select,
+textarea {
+  font-family: inherit;
+}
+
+input::placeholder {
+  color: #9ca3af;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+  outline: none;
+}
+
+/* Remove number input arrows */
+
+input[type="number"]::-webkit-inner-spin-button,
+input[type="number"]::-webkit-outer-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+input[type="number"] {
+  -moz-appearance: textfield;
+}
+
+/* ================================
+   CUSTOM SCROLLBAR
+================================ */
+
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f1f5f9;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #94a3b8;
+}
+
+/* ================================
+   BILL SHADOW
+================================ */
+
+.bill-shadow {
+  box-shadow:
+    0 10px 25px rgba(15, 23, 42, 0.08),
+    0 4px 10px rgba(15, 23, 42, 0.04);
+}
+
+/* ================================
+   BILL PREVIEW
+================================ */
+
+#billSection {
+  position: relative;
+  background: white;
+}
+
+/* ================================
+   TABLE
+================================ */
+
+#billSection table {
+  border-collapse: collapse;
+}
+
+#billSection td,
+#billSection th {
+  vertical-align: middle;
+}
+
+/* ================================
+   QR IMAGE
+================================ */
+
+#billSection img {
+  max-width: 100%;
+}
+
+/* ================================
+   RESPONSIVE
+================================ */
+
+@media (max-width: 700px) {
+  #billSection {
+    transform-origin: top left;
+  }
+}
+
+/* ================================
+   PRINT / PDF
+================================ */
+
+@media print {
+
+  @page {
+    size: A4 portrait;
+    margin: 0;
+  }
+
+  html,
+  body {
+    width: 210mm;
+    height: 297mm;
+    margin: 0;
+    padding: 0;
+    background: white;
+  }
+
+  body {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  #root {
+    width: 210mm;
+    min-height: 297mm;
+  }
+
+  /* Hide everything except bill */
+
+  body * {
+    visibility: hidden;
+  }
+
+  #billSection,
+  #billSection * {
+    visibility: visible;
+  }
+
+  #billSection {
+    position: absolute;
+    left: 0;
+    top: 0;
+
+    width: 210mm !important;
+    height: 297mm !important;
+
+    margin: 0 !important;
+    padding: 0 !important;
+
+    overflow: hidden !important;
+
+    box-shadow: none !important;
+    border: none !important;
+
+    background: white !important;
+  }
+
+  /* Prevent unwanted page breaks */
+
+  #billSection,
+  #billSection > div,
+  #billSection table,
+  #billSection tr {
+    break-inside: avoid !important;
+    page-break-inside: avoid !important;
+  }
+
+  /* Keep gradients/colors when printing */
+
+  #billSection * {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+}
+
+/* ================================
+   SELECTION
+================================ */
+
+::selection {
+  background: #bfdbfe;
+  color: #1e3a8a;
+}
