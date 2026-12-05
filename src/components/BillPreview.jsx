@@ -237,7 +237,7 @@ export default function BillPreview({ billData }) {
               <p className="text-[17px] font-bold text-slate-800 mt-0.5 tabular-nums leading-snug">
                 {billData.previous || 0}{" "}
                 <span className="text-[11px] font-medium text-slate-400">
-                  kWh
+                  Units
                 </span>
               </p>
             </div>
@@ -249,7 +249,7 @@ export default function BillPreview({ billData }) {
               <p className="text-[17px] font-bold text-slate-800 mt-0.5 tabular-nums leading-snug">
                 {billData.current || 0}{" "}
                 <span className="text-[11px] font-medium text-slate-400">
-                  kWh
+                  Units
                 </span>
               </p>
             </div>
@@ -265,7 +265,7 @@ export default function BillPreview({ billData }) {
               >
                 {units}{" "}
                 <span className="text-[11px] font-semibold opacity-75">
-                  kWh
+                  Units
                 </span>
               </p>
             </div>
