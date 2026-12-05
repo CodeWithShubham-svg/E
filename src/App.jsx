@@ -30,13 +30,13 @@ function doPost(e) {
 }`;
 
 const DEFAULT_BILL_DATA = {
-  tenant: "Sanjeev R. Yadav",
-  room: "139 [3] Mahavir dham-2 Near old kosad amroli Surat - 394107",
+  tenant: "",
+  room: "",
   period: "",
   previous: "",
   current: "",
   rate: "",
-  upiId: "lalbabuchourasia9@okhdfcbank",
+  upiId: "",
   signature: "",
   headerColor: "blue",
   fixedCharge: false,
